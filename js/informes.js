@@ -398,9 +398,16 @@ function infAutoConclusion(st) {
     case "nitro": {
       if (st.res === "no") return `Tras la inspección realizada a petición ${ag}, el ${veh} no presenta ningún sistema de óxido nitroso (N₂O) en el momento de la inspección. Este certificado no garantiza el estado del vehículo con posterioridad a la fecha indicada.`;
       if (st.res === "rastros") return `Tras la inspección realizada a petición ${ag}, el ${veh} no lleva un sistema de nitro operativo, pero presenta <b>restos de una instalación anterior</b> (conductos, soportes o conexiones). El informe describe el estado del vehículo en el momento de la inspección.`;
+      const zonas = (arr) => {
+        const z = [...new Set(arr.map((p) => p.zone.toLowerCase()))];
+        return z.length > 1 ? `${z.slice(0, -1).join(", ")} y ${z.at(-1)}` : z[0] || "";
+      };
       const b = pts.filter((p) => p.t === "botella");
-      const where = [...new Set(b.map((p) => p.zone.toLowerCase()))].join(" y ");
-      return `Tras la inspección realizada a petición ${ag}, se constata que el ${veh} lleva instalado un <b>sistema de óxido nitroso ${st.sistema}${b.length ? ` (${b.length} ${b.length === 1 ? "botella" : "botellas"})` : ""}</b>${where ? ` en ${where}` : ""}. El informe describe el estado del vehículo en el momento de la inspección.`;
+      const inj = pts.filter((p) => p.t === "inyeccion");
+      const where = zonas(b);
+      // v165: los puntos de inyección / pulsador también van en la conclusión.
+      const injTxt = inj.length ? `, con ${inj.length === 1 ? "<b>un punto de inyección o pulsador de activación</b>" : `<b>${inj.length} puntos de inyección o pulsadores de activación</b>`} en ${zonas(inj)}` : "";
+      return `Tras la inspección realizada a petición ${ag}, se constata que el ${veh} lleva instalado un <b>sistema de óxido nitroso ${st.sistema}${b.length ? ` (${b.length} ${b.length === 1 ? "botella" : "botellas"})` : ""}</b>${where ? ` en ${where}` : ""}${injTxt}. El informe describe el estado del vehículo en el momento de la inspección.`;
     }
     case "danos": {
       const tot = infValuation(st).reduce((a, i) => a + i.price * i.qty, 0);

@@ -251,6 +251,10 @@ Al publicar un cambio, sube el número de versión en `index.html`: el pie de p�
 
 ## Bitácora de cambios
 
+### Versión 165 · 6 de diciembre de 2026
+
+- Informes · Inspección de nitro: la conclusión automática ahora incluye los puntos de **Inyección / botón** del esquema («…con un punto de inyección o pulsador de activación en habitáculo»). Antes solo contaba las botellas.
+
 ### Versión 164 · 21 de noviembre de 2026
 
 - Imagen de precios con **iconos propios al estilo de la Caja** (línea, con el color de cada categoría) que siguen a los emojis del texto de Discord: gamas (moto, todoterreno, coche, deportivo, diamante, camión, helicóptero), Estética/Carrocería/Rendimiento, reparación, limpieza, repostaje, packs, pack completo, kit de desvuelco, rueda, mando, camaleónica (lagarto), neones, nitro (llave y botella), grúa, rescate (salvavidas), tienda (carrito) y mediación de venta (apretón de manos).
