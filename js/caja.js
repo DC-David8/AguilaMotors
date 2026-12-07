@@ -685,6 +685,28 @@ function setupCaja() {
     }
   });
 
+  // v166: desde Informes, «💳 Cobrar en la Caja» abre la Caja en Informes y
+  // mete en el ticket el informe que toca (si no estaba ya).
+  window.cajaCobrarInforme = (names = []) => {
+    document.querySelector('nav.tabs .tab[data-tab-target="tab-caja"]')?.click();
+    state.editMode = false;
+    const prods = getAllProducts();
+    const first = prods.find((p) => p.name === names[0]);
+    state.activeCategory = groupOf((first && first.category) || "informes_policia");
+    state.activeSub = first?.category || "all";
+    const added = [];
+    for (const n of names) {
+      const p = prods.find((x) => x.name === n);
+      if (!p || state.cart[n]) continue;
+      addItemDelta(n, priceOf(p), 1);
+      added.push(n);
+    }
+    renderProductGrid();
+    renderTicket();
+    byId("tab-caja")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    return added;
+  };
+
   renderTicket();
 }
 

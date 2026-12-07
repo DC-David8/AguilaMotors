@@ -1656,6 +1656,19 @@ function setupInformes() {
     status("Informe nuevo.");
   });
   // Mensaje para entregar el informe por Discord.
+  // v166: ir a la Caja (Informes) con el informe ya en el ticket.
+  $("inf-cobrar")?.addEventListener("click", () => {
+    const pol = st.agencia !== "Particular";
+    const MAP = pol
+      ? { nitro: "Informe Nitro (Policía)", incautado: "Informe Incautado (Policía)", danos: "Peritaje Daños (Policía)", modificaciones: "Certif. Modificaciones (Policía)", grua: "Gestión Grúa (Policía)" }
+      : { nitro: "Informe Nitro (Particular)", danos: "Peritaje Daños (Particular)", modificaciones: "Certif. Modificaciones (Particular)", presupuesto: "Presupuesto (Particular)" };
+    const name = MAP[st.tipo];
+    if (typeof window.cajaCobrarInforme !== "function") return;
+    const added = window.cajaCobrarInforme(name ? [name] : []);
+    if (typeof toastLogEmp === "function")
+      toastLogEmp(added.length ? `💳 ${name} añadido al ticket. Añade los recargos si hacen falta.` : name ? "💳 Caja abierta en Informes (el informe ya estaba en el ticket)." : "💳 Caja abierta en Informes.", true);
+  });
+
   $("inf-discord").addEventListener("click", async () => {
     if (!st.numero) return status("Emite el informe primero: el mensaje lleva su número.", false);
     const t = infDiscordText(st);

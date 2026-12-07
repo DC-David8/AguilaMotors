@@ -2949,3 +2949,7 @@ dialog.prec-dlg::backdrop { background: rgba(0,0,0,.7); }
 .prec-dlg .prec-dl { text-decoration: none; padding: 8px 14px; border-radius: 10px; border: 1px solid #4a3a2a; color: #f6efe6; font-weight: 700; font-size: 14px; }
 .prec-dlg .prec-dl[hidden] { display: none; }
 @media (max-width: 760px) { .prec-dlg .prec-body { grid-template-columns: minmax(0, 1fr); } }
+
+/* v166 · Cobrar informe en la Caja */
+.inf-btns .inf-cobrar { background: linear-gradient(135deg, #3d7bdc, #1b4fb0); color: #fff; border: 0; font-weight: 800; }
+.inf-btns .inf-cobrar:hover { filter: brightness(1.08); }
