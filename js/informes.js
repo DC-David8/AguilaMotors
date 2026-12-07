@@ -1770,6 +1770,7 @@ function setupInformes() {
         sync({ form: true });
         status(`Abierto ${st.numero || "borrador"}.`);
       });
+      act("⬇ PNG", async () => infExportPng(await openFromCloud(r.id))); // v167
       act("⬇ PDF", async () => infExportPdf(await openFromCloud(r.id)));
       act("⧉ Duplicar", async () => {
         st = await openFromCloud(r.id, "dup");

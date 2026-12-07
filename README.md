@@ -251,6 +251,10 @@ Al publicar un cambio, sube el número de versión en `index.html`: el pie de p�
 
 ## Bitácora de cambios
 
+### Versión 167 · 6 de diciembre de 2026
+
+- Informes · Registro: botón **⬇ PNG** al lado de ⬇ PDF en cada informe, para bajarlo directo como imagen (para Discord).
+
 ### Versión 166 · 6 de diciembre de 2026
 
 - Informes: botón **💳 Cobrar en la Caja**. Abre la Caja en la pestaña Informes (Policía o Particular según quién lo pide) y mete en el ticket el informe que toca (nitro, incautado, peritaje, certificado, grúa o presupuesto). Si ya estaba en el ticket no lo duplica. Los recargos se añaden a mano.
