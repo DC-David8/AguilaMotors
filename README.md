@@ -251,6 +251,10 @@ Al publicar un cambio, sube el número de versión en `index.html`: el pie de p�
 
 ## Bitácora de cambios
 
+### Versión 169 · 7 de diciembre de 2026
+
+- Nuevo producto **Desmontaje de Nitro · $ 10.000** en la pestaña Nitro de la Caja (solo en el taller). También sale en la imagen y en el texto del anuncio de precios.
+
 ### Versión 168 · 7 de diciembre de 2026
 
 - **Full Tuning con servicio completo incluido** (reparación, limpieza y repostaje, sin coste extra): aviso en la pestaña Full Tuning de la Caja y en cada producto, nota en la imagen de precios y línea en el texto del anuncio de Discord.

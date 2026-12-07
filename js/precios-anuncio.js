@@ -5,7 +5,7 @@
 // mensajes solos. Fuentes de la imagen: libres (OFL/Apache), en /fonts.
 
 const PREC_CANAL_TXT = "canal de precios";
-const PREC_VER = 5; // súbelo si cambia el diseño para que se vuelva a publicar
+const PREC_VER = 6; // súbelo si cambia el diseño para que se vuelva a publicar
 const PREC = { sig: null, busy: false, timer: 0, pending: false };
 
 
@@ -176,7 +176,7 @@ function precImgHTML(d) {
       <section class="pcard" style="--c:#f0b3ff"><h2>${pimgIc("bulb")}Neones <em>RGB</em></h2>${list(d.neon, "sparkles")}</section>
       <section class="pcard" style="--c:#ffaaa3"><h2>${pimgIc("shake")}Mediación <em>de venta</em></h2>${list(d.cv, "car")}</section>
     </div>
-    <section class="pcard" style="--c:#8ff7ff"><h2>${pimgIc("bolt")}<em>Nitro</em><small>Pregunta por él en el taller</small></h2><div class="nitro">${list(d.nitro.slice(0, 1), "wrench")}${list(d.nitro.slice(1), "flask")}</div></section>
+    <section class="pcard" style="--c:#8ff7ff"><h2>${pimgIc("bolt")}<em>Nitro</em><small>Pregunta por él en el taller</small></h2><div class="nitro" style="grid-template-columns:repeat(${Math.min(3, d.nitro.filter((x) => x.price > 0).length) || 1},minmax(0,1fr))">${d.nitro.filter((x) => x.price > 0).map((x) => list([x], "flask")).join("")}</div></section>
   </div>
   <div class="loc"><div>${pimgIc("flag")}Parcela 7231</div><div>${pimgIc("wrench")}¿No puedes venir? Pide un mecánico: vamos donde estés</div></div>
   <div class="ft"><div class="ln"></div><div class="c"><b>Aguila <span>Motors</span></b><div>Precios actualizados al ${pimgEsc(d.fecha)}</div></div><div class="ln r"></div></div>
@@ -241,7 +241,7 @@ function precImgData(priceOf, fecha, extra = {}) {
       ...plus("camaleonica"),
     ],
     neon: [s("Instalación de Neones RGB", "Instalación de neones RGB", { big: true }), s("Mando de Neones RGB", "Mando de neones RGB", { sub: "Se compra en la tienda", icon: "pad" }), ...plus("neones")],
-    nitro: [s("Instalación de Nitro ⚠", "Instalación de nitro", { big: true }), s("Botella de Nitro", "Botella de nitro"), ...plus("nitro")],
+    nitro: [s("Instalación de Nitro ⚠", "Instalación de nitro", { big: true, icon: "wrench" }), s("Botella de Nitro", "Botella de nitro"), s("Desmontaje de Nitro", "Desmontaje de nitro", { sub: "Solo en el taller", textSub: "solo en el taller", icon: "tools" }), ...plus("nitro")],
     cv: [
       s("Mediación de Venta (Gama Baja)", "Gama Baja", { icon: "suv" }),
       s("Mediación de Venta (Gama Media)", "Gama Media", { icon: "car" }),
@@ -325,7 +325,7 @@ function precText(src, fecha) {
     sec("🛒 TIENDA", q(D.tienda, (x) => tiendaIc[x.name] || "🔹")),
     sec("🦎 PINTURA CAMALEÓNICA", q(D.cam, (x) => camIc[D.cam.indexOf(x)] || "🎨")),
     sec("💡 NEONES RGB", q(D.neon.filter((x) => !/^Mando/.test(x.name)), () => "✨"), "-# El mando se compra en la 🛒 Tienda."),
-    sec("⚡ NITRO", q(D.nitro, (x) => (/Instal/.test(x.name) ? "🔧" : /Botella/.test(x.name) ? "🧪" : "🔹")), "-# 🤫 Pregunta por él en el taller."),
+    sec("⚡ NITRO", q(D.nitro, (x) => (/Instal/.test(x.name) ? "🔧" : /Botella/.test(x.name) ? "🧪" : /Desmont/.test(x.name) ? "🛠️" : "🔹")), "-# 🤫 Pregunta por él en el taller."),
     sec("🤝 MEDIACIÓN DE VENTA", q(D.cv, (x) => cvIc[x.name] || "📄")),
     `━━━━━━━━━━━━━━━━━━━━\n### 📍 ¿Dónde estamos?\n> 🏁 **Parcela 7231** · o pide un mecánico: ¡te atendemos donde estés! 🔧\n-# 👷 Mecánicos: el cobro exacto y el concepto para el datáfono, en la **[página del taller](<https://dc-david8.github.io/AguilaMotors/>)**.`,
     `<:aguilamotors:1553837572307030126> **AGUILA MOTORS** · *Tu vehículo, nuestra pasión.* 🔥<:aguila:1573757688024797350>`,

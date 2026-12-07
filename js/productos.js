@@ -162,6 +162,7 @@ const SERVICE_SHORT = {
   "Cambio de Color Camaleónico (Aéreos)": ["Color cam", "AE"],
   "Instalación de Nitro ⚠": ["Nitro", ""],
   "Botella de Nitro": ["Bot nitro", ""],
+  "Desmontaje de Nitro": ["Desm nitro", ""],
   "Instalación de Neones RGB": ["Neon RGB", ""],
   "Mando de Neones RGB": ["Mando RGB", ""],
   "Mediación de Venta (Gama Baja)": ["Mediac", "GB"],
@@ -250,6 +251,7 @@ const SERVICE_PRODUCTS = [
   // Nitro (venta restringida, revisar al cliente)
   { name: "Instalación de Nitro ⚠", price: 35000, category: "nitro" },
   { name: "Botella de Nitro", price: 2000, category: "nitro" },
+  { name: "Desmontaje de Nitro", price: 10000, category: "nitro", note: "Solo en el taller" }, // v169
 
   // Neones RGB
   { name: "Instalación de Neones RGB", price: 10000, category: "neones" },
