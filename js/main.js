@@ -25,6 +25,14 @@ Promise.allSettled([
     if (typeof setupPanelJefe === "function") setupPanelJefe();
     if (typeof setupNitro === "function") setupNitro();
     if (typeof setupPreciosAnuncio === "function") setupPreciosAnuncio();
+    // v170: precios nuevos de tuning (una vez) y, si cambió algo, anuncio de precios al día.
+    if (AUTH?.aguila && typeof prodTuningMigrate === "function")
+      prodTuningMigrate()
+        .catch(() => 0)
+        .then((n) => {
+          if (n) document.dispatchEvent(new CustomEvent("aguila-products"));
+          if (typeof precAuto === "function") precAuto();
+        });
     if (typeof setupPagosPasos === "function") setupPagosPasos();
     setupSideRail();
     setupMobileNav();

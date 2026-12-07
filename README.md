@@ -251,6 +251,14 @@ Al publicar un cambio, sube el número de versión en `index.html`: el pie de p�
 
 ## Bitácora de cambios
 
+### Versión 170 · 7 de diciembre de 2026
+
+- **Precios de las piezas de tuning ajustados al Full Tuning** (el Full Tuning es el precio base de la ciudad y no cambia). Ahora el Full Tuning sale ~10 % más barato que las 14 piezas sueltas, con tres precios redondos por gama:
+  - Motos 800 / 650 / 900 (igual) · Gama Baja 750 / 600 / 850 · Gama Media 1.500 / 1.000 / 2.000
+  - Gama Alta y Camiones 3.000 / 2.500 / 3.500 · Gama VIP y Aéreos 3.500 / 3.000 / 4.500
+  - (estética / carrocería / rendimiento)
+- Una sola vez, al entrar el Jefe Aguila, se quitan los precios de piezas cambiados a mano en la nube (el Full Tuning no se toca) para que manden los nuevos, y el anuncio de precios de Discord se actualiza solo.
+
 ### Versión 169 · 7 de diciembre de 2026
 
 - Nuevo producto **Desmontaje de Nitro · $ 10.000** en la pestaña Nitro de la Caja (solo en el taller). También sale en la imagen y en el texto del anuncio de precios.

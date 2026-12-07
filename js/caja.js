@@ -687,6 +687,8 @@ function setupCaja() {
     }
   });
 
+  document.addEventListener("aguila-products", () => renderProductGrid()); // v170
+
   // v166: desde Informes, «💳 Cobrar en la Caja» abre la Caja en Informes y
   // mete en el ticket el informe que toca (si no estaba ya).
   window.cajaCobrarInforme = (names = []) => {

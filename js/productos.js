@@ -92,15 +92,18 @@ const GAMAS = [
 const VIP_NOTE = "💎 Vehículos por donación al servidor (Prime, Deluxe, VIP, únicos, de coleccionista y personalizados): da igual si es moto, coche, avión o camión, todos se cobran con los precios de la Gama VIP.";
 
 // Precio de cada pieza (mismo orden que TUNING_PIECES) por gama.
+// v170: el Full Tuning es el precio base de la ciudad y no se toca. Las piezas
+// se ajustan para que el Full Tuning salga ~10 % más barato que las 14 sueltas
+// (como los packs). Tres precios por gama: estética, carrocería y rendimiento.
 const TUNING_PRICES = {
   motos:      [800, 800, 800, 800, 800, 650, 800, 800, 900, 900, 900, 900, 900, 900, 10000],
-  gama_baja:  [600, 600, 600, 600, 800, 450, 600, 600, 700, 700, 700, 700, 700, 700, 10000],
-  gama_media: [950, 950, 950, 950, 950, 750, 950, 950, 1100, 1100, 1100, 1100, 1100, 1100, 20000],
-  gama_alta:  [1550, 1550, 1550, 1500, 1550, 1150, 1500, 1500, 1600, 1600, 1600, 1600, 1600, 1600, 40000],
-  gama_vip:   [1550, 1550, 1550, 1500, 1550, 1150, 1500, 1600, 1600, 1600, 1600, 1600, 1600, 1600, 50000],
+  gama_baja:  [750, 750, 750, 750, 750, 600, 750, 750, 850, 850, 850, 850, 850, 850, 10000],
+  gama_media: [1500, 1500, 1500, 1500, 1500, 1000, 1500, 1500, 2000, 2000, 2000, 2000, 2000, 2000, 20000],
+  gama_alta:  [3000, 3000, 3000, 3000, 3000, 2500, 3000, 3000, 3500, 3500, 3500, 3500, 3500, 3500, 40000],
+  gama_vip:   [3500, 3500, 3500, 3500, 3500, 3000, 3500, 3500, 4500, 4500, 4500, 4500, 4500, 4500, 50000],
   // Camiones: mismos precios que Gama Alta (su precio de compra es parecido).
-  camiones:   [1550, 1550, 1550, 1500, 1550, 1150, 1500, 1500, 1600, 1600, 1600, 1600, 1600, 1600, 40000],
-  aereos:     [5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 10000, 10000, 10000, 10000, 10000, 10000, 50000],
+  camiones:   [3000, 3000, 3000, 3000, 3000, 2500, 3000, 3000, 3500, 3500, 3500, 3500, 3500, 3500, 40000],
+  aereos:     [3500, 3500, 3500, 3500, 3500, 3000, 3500, 3500, 4500, 4500, 4500, 4500, 4500, 4500, 50000],
 };
 
 // Abreviaturas para el concepto del datafono (maximo 40 caracteres).
@@ -1313,6 +1316,41 @@ async function prodCloudLoad() {
   }
   return PROD_CLOUD.ok;
 }
+// v170: precios nuevos de las piezas de tuning. Una sola vez (Jefe Aguila):
+// quita los precios cambiados a mano en la nube de las piezas (no del Full
+// Tuning) para que manden los de la tabla nueva.
+async function prodTuningMigrate() {
+  if (!PROD_CLOUD.ok || !AUTH?.aguila) return 0;
+  const KEY = "tuning_precios_v170";
+  try {
+    const done = await cvCloud.req(`/rest/v1/app_settings?select=value&key=eq.${KEY}`, { auth: true });
+    if (done?.[0]?.value) return 0;
+  } catch {
+    return 0;
+  }
+  const rows = [];
+  for (const g of GAMAS)
+    for (const piece of TUNING_PIECES) {
+      if (piece === "Full Tuning") continue;
+      const name = `${piece} (${g.label})`;
+      const k = normalizeKeySimple(name);
+      const ov = PROD_CLOUD.overrides[k];
+      if (ov && ov.price != null) rows.push({ id: k, tipo: "ajuste", nombre: name, precio: null, imagen: ov.image || null, oculto: !!ov.hidden });
+    }
+  if (rows.length) {
+    const at = new Date().toISOString();
+    await cvCloud.req("/rest/v1/productos?on_conflict=id", {
+      method: "POST",
+      auth: true,
+      headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: rows.map((r) => ({ ...r, updated_at: at, updated_by: prodBy() })),
+    });
+    await prodCloudLoad();
+  }
+  await cvCloud.upsert("app_settings", [{ key: KEY, value: new Date().toISOString() }], "key").catch(() => {});
+  return rows.length;
+}
+
 function prodCloudCan() {
   if (!PROD_CLOUD.ok) return false;
   if (!AUTH.aguila) throw new Error("Solo el Jefe Aguila puede cambiar precios y productos.");
