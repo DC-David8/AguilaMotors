@@ -5,7 +5,7 @@
 // mensajes solos. Fuentes de la imagen: libres (OFL/Apache), en /fonts.
 
 const PREC_CANAL_TXT = "canal de precios";
-const PREC_VER = 4; // súbelo si cambia el diseño para que se vuelva a publicar
+const PREC_VER = 5; // súbelo si cambia el diseño para que se vuelva a publicar
 const PREC = { sig: null, busy: false, timer: 0, pending: false };
 
 
@@ -111,8 +111,10 @@ function precImgHTML(d) {
   .tt tr.ftr td.n{font:400 30px Anton,sans-serif;letter-spacing:.5px;border-radius:12px 0 0 12px;padding-left:14px}
   .tt tr.ftr td:last-child{border-radius:0 12px 12px 0}
   .tt tr.ftr td .ic{margin-right:8px}
-  .pimg .note{margin-top:14px;padding:11px 16px;border:1px solid rgba(255,180,60,.35);background:rgba(255,160,40,.07);border-radius:12px;font:500 19px/1.35 Barlow;color:#e9ddd0}
-  .pimg .note b{color:var(--or2)}
+  .pimg .pnote{margin-top:14px;padding:11px 16px;border:1px solid rgba(255,180,60,.35);background:rgba(255,160,40,.07);border-radius:12px;font:500 19px/1.35 Barlow;color:#e9ddd0}
+  .pimg .pnote b{color:var(--or2)}
+  .pimg .pnote.ftn{border-color:rgba(255,217,102,.55);background:rgba(255,200,60,.10)}
+  .pimg .pnote + .pnote{margin-top:10px}
   .pimg .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
   .pimg .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
   .pimg .col{display:grid;gap:22px;align-content:start}
@@ -158,7 +160,8 @@ function precImgHTML(d) {
     <div class="slogan">Tu vehículo,<br>nuestra <span>pasión</span></div><div class="speed"></div></div>
   <div class="wrap">
     <section class="pcard" style="--c:#ffd966"><h2>${pimgIc("wrench")}Modificaciones <em>de vehículos</em><small>Precio por pieza, según la gama</small></h2>${table}
-      <div class="note"><b>💎 Gama VIP:</b> ${pimgEsc(d.vipNote)}</div></section>
+      <div class="pnote ftn"><b>🌟 Full Tuning:</b> incluye el <b>servicio completo</b> (reparación, limpieza y repostaje) sin coste extra.</div>
+      <div class="pnote"><b>💎 Gama VIP:</b> ${pimgEsc(d.vipNote)}</div></section>
     <div class="row2">
       <div class="col">
         <section class="pcard" style="--c:#8ff0c8"><h2>${pimgIc("tools")}Servicios <em>en el taller</em></h2>${list(d.taller, "wrench")}</section>
@@ -315,7 +318,7 @@ function precText(src, fecha) {
   const sec = (title, body, foot = "") => (body ? `## ${title}\n${body}${foot ? `\n${foot}` : ""}` : "");
   return [
     `# <:aguilamotors:1553837572307030126> TABLA DE PRECIOS · AGUILA MOTORS\n-# Tu vehículo, nuestra pasión. <:aguila:1573757688024797350> · Precios actualizados al ${fecha}`,
-    `━━━━━━━━━━━━━━━━━━━━\n## 🔧 MODIFICACIONES DE VEHÍCULOS\n-# Precio **por pieza**, según la gama del vehículo:\n> 🎨 **Estética** → Pintura · Neones · Luces · Ruedas · Humo de ruedas · Claxon · Tintado\n> 🚘 **Carrocería**\n> ⚙️ **Rendimiento** → Turbo · Motor · Transmisión · Blindaje · Suspensión · Frenos\n> ⭐ **Full Tuning** → todo de una vez`,
+    `━━━━━━━━━━━━━━━━━━━━\n## 🔧 MODIFICACIONES DE VEHÍCULOS\n-# Precio **por pieza**, según la gama del vehículo:\n> 🎨 **Estética** → Pintura · Neones · Luces · Ruedas · Humo de ruedas · Claxon · Tintado\n> 🚘 **Carrocería**\n> ⚙️ **Rendimiento** → Turbo · Motor · Transmisión · Blindaje · Suspensión · Frenos\n> ⭐ **Full Tuning** → todo de una vez + 🌟 **servicio completo incluido** (reparación, limpieza y repostaje)`,
     gamaTxt + (rango ? "\n-# Donde ves dos precios, depende de la pieza: el de cada una está en la imagen de abajo 👇" : ""),
     sec("🛠️ SERVICIOS EN EL TALLER", q(D.taller, svcIcon)),
     sec("🚛 FUERA DEL TALLER (GRÚA)", q(D.grua, svcIcon), `-# ⚠️ El desplazamiento se cobra aparte, en cualquier zona del mapa:\n${q(gruaExtra, (x) => (/Terrestre/.test(x.name) ? "🚛" : /Rescate/.test(x.name) ? "🆘" : "🚁"))}`),

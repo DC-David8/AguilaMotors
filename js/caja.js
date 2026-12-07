@@ -366,6 +366,8 @@ function setupCaja() {
       catNoteEl.textContent =
         state.activeCategory === "nitro"
           ? "⚠ Venta restringida: verifica bien a quién se lo vendes."
+          : state.activeCategory === "full_tuning"
+            ? "🌟 Todo Full Tuning incluye el servicio completo (reparación, limpieza y repostaje) sin coste extra: hazlo y no lo cobres aparte."
           : state.activeCategory === "gama_vip"
             ? VIP_NOTE
             : "";

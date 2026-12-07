@@ -180,7 +180,11 @@ function buildTuningProducts() {
       out.push({
         name: `${piece} (${gama.label})`,
         price: prices[i],
-        note: gama.key === "gama_vip" && piece === "Full Tuning" ? "Cualquier vehículo por donación: Prime, Deluxe, VIP, únicos, coleccionista y personalizados (moto, coche, avión o camión)" : undefined,
+        note:
+          piece === "Full Tuning"
+            ? (gama.key === "gama_vip" ? "Cualquier vehículo por donación: Prime, Deluxe, VIP, únicos, coleccionista y personalizados (moto, coche, avión o camión). " : "") +
+              "🌟 Incluye servicio completo: reparación, limpieza y repostaje" // v168
+            : undefined,
         category,
         short: PIECE_SHORT[piece] || piece,
         group: GAMA_SHORT[gama.key] || "",
