@@ -251,6 +251,10 @@ Al publicar un cambio, sube el número de versión en `index.html`: el pie de p�
 
 ## Bitácora de cambios
 
+### Versión 173 · 12 de diciembre de 2026
+
+- Panel del Jefe · Ranking de la semana: junto a los kits de cada uno sale **«X a sí mismo»** (en rojo si es la mitad o más). Para la semana en curso hace falta tener los kits pegados en Pagos; las semanas cerradas a partir de ahora guardan el dato.
+
 ### Versión 172 · 12 de diciembre de 2026
 
 - Pagos: vuelve a verse **quién se vendió kits a sí mismo**. En «Resumen de la semana», bajo Kits vendidos, sale la lista por persona («Sico García · 3 de 5»), en rojo si son la mitad o más. En el ranking, la etiqueta «🧰 X/Y kits a sí mismo» sale siempre que haya alguno (antes solo desde el 50 %).

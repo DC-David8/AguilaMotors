@@ -66,6 +66,7 @@ async function jpWeek(sun) {
       const p = { id: r.id, name: r.name, rank: r.rank, gross, payout: Number(r.payout) || 0, noPay: !!r.noPay };
       if (r.kits != null) {
         p.kq = Number(r.kits) || 0;
+        p.ks = r.kitsSelf != null ? Number(r.kitsSelf) || 0 : null; // v173 (semanas viejas: sin dato)
         p.km = r.kitsMoney != null ? Number(r.kitsMoney) || 0 : p.kq * kp;
         p.fact = r.fact != null ? Number(r.fact) || 0 : Math.max(0, gross - p.km);
       } else {
@@ -93,6 +94,7 @@ async function jpWeek(sun) {
       const k = pk?.get(normalizeKeySimple(p.name));
       if (pk) {
         p.kq = k?.qty || 0;
+        p.ks = k?.self || 0;
         p.km = k?.money || 0;
         p.gross += p.km;
       } else {
@@ -104,7 +106,7 @@ async function jpWeek(sun) {
       for (const [k, v] of pk) {
         if (map.has(k) || !(v.qty > 0)) continue;
         const e = byKey.get(k);
-        map.set(k, { id: e?.id ?? null, name: e ? fullName(e) : k, rank: e?.rank || "", gross: v.money, fact: 0, kq: v.qty, km: v.money, extern: !e });
+        map.set(k, { id: e?.id ?? null, name: e ? fullName(e) : k, rank: e?.rank || "", gross: v.money, fact: 0, kq: v.qty, ks: v.self || 0, km: v.money, extern: !e });
       }
     }
     people = [...map.values()].map((p) => {
@@ -489,6 +491,8 @@ function setupPanelJefe() {
       }
       const det = mk("small", "jp-split");
       det.append(mk("span", "jf", `${money(fact)} facturas`), " · ", mk("span", x.kq ? "jk" : "muted", x.kq == null ? "kits sin pegar en Pagos" : `🧰 ${x.est ? "≈" : ""}${x.kq} ${x.kq === 1 ? "kit" : "kits"}${x.km ? ` (${money(x.km)})` : ""}`));
+      // v173: kits que se vendió a sí mismo (rojo si son la mitad o más).
+      if (x.ks > 0 && x.kq) det.append(" · ", mk("span", x.ks / x.kq >= 0.5 ? "jself warn" : "jself", `${x.ks} a sí mismo`));
       l.append(head, bar, det);
       const rgt = mk("div", "jp-num");
       rgt.appendChild(mk("b", "", money(x.gross)));

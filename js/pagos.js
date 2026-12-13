@@ -162,7 +162,7 @@ function setupContabilidad() {
     byId("pg-total-label").textContent = paying ? `TOTAL A PAGAR · ${paying} ${paying === 1 ? "empleado" : "empleados"}` : "TOTAL A PAGAR";
 
     PAGOS_WEEK_GROSS = new Map(rows.map((r) => [normalizeKeySimple(r.name), r.total]));
-    PAGOS_WEEK_KITS = new Map(rows.map((r) => [normalizeKeySimple(r.name), { qty: r.kits, money: r.kits * kitPrice }]));
+    PAGOS_WEEK_KITS = new Map(rows.map((r) => [normalizeKeySimple(r.name), { qty: r.kits, money: r.kits * kitPrice, self: r.self || 0 }]));
     renderPromos(rows, employees);
     list.textContent = "";
     if (!rows.length) {
@@ -249,6 +249,7 @@ function setupContabilidad() {
           fact: r ? r.fact : 0,
           kits: r ? r.kits : 0,
           kitsMoney: r ? r.kits * kitPrice : 0,
+          kitsSelf: r ? r.self || 0 : 0, // v173
           nfact: Object.entries(state.invNByIssuerPaid || {}).reduce((a, [k, n]) => a + (normalizeKeySimple(k) === normalizeKeySimple(name) ? n : 0), 0),
           payout: r && !noPay ? r.payout + (winners.has(r) ? WEEK_BONUS : 0) : 0,
           com: r && !noPay ? r.com || 0 : 0,

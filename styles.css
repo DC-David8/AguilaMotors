@@ -2961,3 +2961,7 @@ dialog.prec-dlg::backdrop { background: rgba(0,0,0,.7); }
 .pg-kpi-who li b { color: #f2e6da; white-space: nowrap; }
 .pg-kpi-who li.warn b, .pg-kpi-who li.warn span { color: #ff9b8a; }
 .pg-badge.w-self-lite { background: rgba(255,155,138,.10); color: #ffc2b6; border: 1px solid rgba(255,155,138,.3); }
+
+/* v173 · Panel: kits a sí mismo */
+.jp-split .jself { color: #ffc2b6; font-weight: 700; }
+.jp-split .jself.warn { color: #ff7d6b; }
