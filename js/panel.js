@@ -67,6 +67,8 @@ async function jpWeek(sun) {
       if (r.kits != null) {
         p.kq = Number(r.kits) || 0;
         p.ks = r.kitsSelf != null ? Number(r.kitsSelf) || 0 : null; // v173 (semanas viejas: sin dato)
+        // v174: si la semana se cerró sin el dato pero Pagos tiene esa semana cargada, se toma de ahí.
+        if (p.ks == null && payWeekKey() === sun && pagosKitsLoaded()) p.ks = PAGOS_WEEK_KITS.get(normalizeKeySimple(r.name))?.self ?? null;
         p.km = r.kitsMoney != null ? Number(r.kitsMoney) || 0 : p.kq * kp;
         p.fact = r.fact != null ? Number(r.fact) || 0 : Math.max(0, gross - p.km);
       } else {
@@ -281,6 +283,17 @@ function setupPanelJefe() {
     return mk("div", `jp-d ${cls}`, `${up ? "▲" : "▼"} ${Math.abs(p)} % vs semana anterior`);
   };
   const status = (t) => ($("jp-status").textContent = t);
+
+  // v174: cuando Pagos carga o cambia los kits de una semana, el Panel la recalcula.
+  let jpPagosT = 0;
+  document.addEventListener("aguila-pagos", () => {
+    if (!AUTH.aguila || !JP.sun) return;
+    clearTimeout(jpPagosT);
+    jpPagosT = setTimeout(() => {
+      JP.weeks.delete(payWeekKey());
+      load();
+    }, 1500);
+  });
 
   async function load(force = false) {
     if (!AUTH.aguila || JP.busy) return;

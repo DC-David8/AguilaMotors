@@ -251,6 +251,10 @@ Al publicar un cambio, sube el número de versión en `index.html`: el pie de p�
 
 ## Bitácora de cambios
 
+### Versión 174 · 12 de diciembre de 2026
+
+- Panel del Jefe: «X a sí mismo» también en semanas ya cerradas sin ese dato, si esa semana está cargada en Pagos. El Panel se recalcula solo cuando Pagos carga o cambia los kits.
+
 ### Versión 173 · 12 de diciembre de 2026
 
 - Panel del Jefe · Ranking de la semana: junto a los kits de cada uno sale **«X a sí mismo»** (en rojo si es la mitad o más). Para la semana en curso hace falta tener los kits pegados en Pagos; las semanas cerradas a partir de ahora guardan el dato.
