@@ -251,6 +251,11 @@ Al publicar un cambio, sube el número de versión en `index.html`: el pie de p�
 
 ## Bitácora de cambios
 
+### Versión 171 · 12 de diciembre de 2026
+
+- Pagos · paso 5: queda en **HECHO** también cuando el mensaje de pagas se publica con el bot (antes solo al copiarlo).
+- Pagos · paso 6: si no hay ascensos ni descensos marcados, el botón pasa a **«Sin cambios esta semana · Marcar como hecho»**; da el paso por hecho sin tocar rangos y deja ir al último paso.
+
 ### Versión 170 · 7 de diciembre de 2026
 
 - **Precios de las piezas de tuning ajustados al Full Tuning** (el Full Tuning es el precio base de la ciudad y no cambia). Ahora el Full Tuning sale ~10 % más barato que las 14 piezas sueltas, con tres precios redondos por gama:

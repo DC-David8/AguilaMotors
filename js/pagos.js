@@ -542,6 +542,9 @@ function setupContabilidad() {
         const on = items.filter((x) => x.on).length;
         byId(kind === "up" ? "pg-up-count" : "pg-down-count").textContent = items.length ? `(${on} de ${items.length} marcados)` : "(0)";
       }
+      // v171: sin nada marcado, el botón da el paso por hecho sin tocar rangos.
+      const ab = byId("pg-apply-ranks");
+      if (ab) ab.textContent = [...promo.up, ...promo.down].some((x) => x.on) ? "✅ Aplicar rangos en Gestión" : "✅ Sin cambios esta semana · Marcar como hecho";
     };
     const draw = (listId, items, kind) => {
       const list = byId(listId);
@@ -703,7 +706,10 @@ function setupContabilidad() {
   }
   byId("pg-apply-ranks")?.addEventListener("click", async () => {
     const items = [...promo.up, ...promo.down].filter((x) => x.on);
-    if (!items.length) return alert("No hay cambios marcados.");
+    if (!items.length) {
+      if (!confirm("No hay ascensos ni descensos marcados.\n\n¿Dar este paso por hecho sin cambiar ningún rango?")) return;
+      return promoStatus("✔ Sin cambios de rango esta semana.");
+    }
     const list = items.map((x) => `• ${x.name}: ${rankLabel(x.from)} → ${rankLabel(x.to)}`).join("\n");
     if (!confirm(`¿Cambiar estos rangos en Gestión de empleados?\n\n${list}`)) return;
     const btn = byId("pg-apply-ranks");

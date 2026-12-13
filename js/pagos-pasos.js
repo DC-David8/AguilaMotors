@@ -143,7 +143,8 @@ function setupPagosPasos() {
     if (node) new MutationObserver(() => re.test(node.textContent) && setFlag(last.week, k)).observe(node, { childList: true, characterData: true, subtree: true });
   };
   watch("pg-copy-status", /Copiado/, "pagas");
-  watch("pg-promo-status", /rangos? actualizados?/, "rangos");
+  watch("pg-pub-status", /(Publicado|Corregido)/, "pagas"); // v171: publicado por el bot también cuenta
+  watch("pg-promo-status", /rangos? actualizados?|Sin cambios de rango/, "rangos");
 
   // Paso 7: abre Gestión de empleados → Para Discord con la semana de Pagos.
   const openDiscord = (strikes) => {
