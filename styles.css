@@ -2953,3 +2953,11 @@ dialog.prec-dlg::backdrop { background: rgba(0,0,0,.7); }
 /* v166 · Cobrar informe en la Caja */
 .inf-btns .inf-cobrar { background: linear-gradient(135deg, #3d7bdc, #1b4fb0); color: #fff; border: 0; font-weight: 800; }
 .inf-btns .inf-cobrar:hover { filter: brightness(1.08); }
+
+/* v172 · Kits a sí mismos por persona */
+.pg-kpi-who { list-style: none; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid rgba(255,255,255,.08); display: grid; gap: 4px; font-size: 0.78rem; }
+.pg-kpi-who li { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); }
+.pg-kpi-who li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-kpi-who li b { color: #f2e6da; white-space: nowrap; }
+.pg-kpi-who li.warn b, .pg-kpi-who li.warn span { color: #ff9b8a; }
+.pg-badge.w-self-lite { background: rgba(255,155,138,.10); color: #ffc2b6; border: 1px solid rgba(255,155,138,.3); }

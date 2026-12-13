@@ -139,6 +139,23 @@ function setupContabilidad() {
     const kitsSub = byId("pg-kpi-kits-sub");
     kitsSub.textContent = kitsQty ? `${selfQty} a sí mismos (${Math.round((selfQty / kitsQty) * 100)}%)` : "-";
     kitsSub.classList.toggle("warn", kitsQty > 0 && selfQty / kitsQty >= 0.5);
+    // v172: quién se vendió kits a sí mismo, en el resumen de la semana.
+    const who = byId("pg-kpi-kits-who");
+    if (who) {
+      const list = rows.filter((r) => r.self > 0).sort((a, b) => b.self - a.self || a.name.localeCompare(b.name));
+      who.textContent = "";
+      who.hidden = !list.length;
+      for (const r of list) {
+        const li = document.createElement("li");
+        li.className = r.kits && r.self / r.kits >= 0.5 ? "warn" : "";
+        const n = document.createElement("span");
+        n.textContent = r.name;
+        const v = document.createElement("b");
+        v.textContent = `${r.self} de ${r.kits}`;
+        li.append(n, v);
+        who.appendChild(li);
+      }
+    }
     byId("pg-kpi-top").textContent = top ? top.name : "-";
     byId("pg-kpi-top").title = top ? top.name : "";
     byId("pg-kpi-top-sub").textContent = top ? `${fmtMoney(top.total)} facturados` : "-";
@@ -175,7 +192,8 @@ function setupContabilidad() {
       else nameRow.appendChild(el("span", "pg-badge w-nopay", "Sin registrar"));
       if (r.emp && r.noPay) nameRow.appendChild(el("span", "pg-badge w-nopay", "No cobra"));
       else if (r.emp && !r.iban) nameRow.appendChild(el("span", "pg-badge w-iban", "⚠ Sin IBAN"));
-      if (r.kits && r.self / r.kits >= 0.5) nameRow.appendChild(el("span", "pg-badge w-self", `${r.self}/${r.kits} kits a sí mismo`));
+      // v172: siempre que haya kits a sí mismo (en rojo si son la mitad o más).
+      if (r.kits && r.self > 0) nameRow.appendChild(el("span", "pg-badge " + (r.self / r.kits >= 0.5 ? "w-self" : "w-self-lite"), `🧰 ${r.self}/${r.kits} kits a sí mismo`));
       // Barra de progreso: minimo (rayita blanca) y meta de ascenso (rayita verde).
       const prog = rankProgress(r);
       const bar = el("div", "pg-prog");

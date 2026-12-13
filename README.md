@@ -251,6 +251,10 @@ Al publicar un cambio, sube el número de versión en `index.html`: el pie de p�
 
 ## Bitácora de cambios
 
+### Versión 172 · 12 de diciembre de 2026
+
+- Pagos: vuelve a verse **quién se vendió kits a sí mismo**. En «Resumen de la semana», bajo Kits vendidos, sale la lista por persona («Sico García · 3 de 5»), en rojo si son la mitad o más. En el ranking, la etiqueta «🧰 X/Y kits a sí mismo» sale siempre que haya alguno (antes solo desde el 50 %).
+
 ### Versión 171 · 12 de diciembre de 2026
 
 - Pagos · paso 5: queda en **HECHO** también cuando el mensaje de pagas se publica con el bot (antes solo al copiarlo).
